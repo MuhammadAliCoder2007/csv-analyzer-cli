@@ -11,7 +11,7 @@ class Employees:
         self.remote = remote
     
     def __repr__(self):
-        return "Employee ('{}','{}','{}')".format(self.employee_id,self.name,self.department,self.salary)
+        return "Employee ('{}','{}','{}','{}')".format(self.employee_id,self.name,self.department,self.salary)
     
 class DataLoader: 
     def __init__(self,filepath):
@@ -19,17 +19,27 @@ class DataLoader:
     def load(self):
         employees = []
         with open(self.filepath, "r") as f:
-            pass
+            next(f)
+            for line in f:
+                
+                values = line.strip().split(",")
+                emp = Employees(
+                    values[0],values[1],values[2],values[3],values[4],values[5],values[6],values[7]
+                )
+                employees.append(emp)
         return employees
     
 class Dataset:
     def __init__(self,employees):
         self.employees = employees
     def __len__(self):
-        pass
+        return len(self.employees)
     def __repr__(self):
         pass
     def __getitem__(self, key):
         pass
 
-    
+
+loader = DataLoader("employees.csv")
+dataset = Dataset(loader.load())
+print(len(dataset))
