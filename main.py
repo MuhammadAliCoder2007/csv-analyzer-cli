@@ -38,11 +38,14 @@ class Dataset:
     def __len__(self):
         return len(self.employees)
     def __repr__(self):
-        pass
+        return f"Dataset({len(self.employees)} employees)"
     def __getitem__(self, key):
-        pass
+        return self.employees[key]
+        
 
 
 loader = DataLoader("employees.csv")
 dataset = Dataset(loader.load())
 print(len(dataset)) #prints length
+print(dataset)
+print(dataset[0])
